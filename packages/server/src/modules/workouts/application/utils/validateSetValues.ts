@@ -75,7 +75,7 @@ export function validateSetValues(
     // Если нужного ключа нету в rawValues
     if (!Object.hasOwn(rawValues, key)) {
       // А оно было обязательно, то возвращаем ошибку
-      if (!partial && (field.required ?? key !== "wellbeing_score")) {
+      if (!partial && field.required !== false) {
         errors.push({ key, code: "REQUIRED" });
       }
       continue;

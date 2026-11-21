@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { getVisibleParameters, parameterLabel } from "~/features/fitness/parameters";
+import { parameterLabel } from "~/features/fitness/parameters";
 import {
   EXERCISE_QUERY_KEY,
   EXERCISES_DETAILS_QUERY_KEY,
@@ -66,15 +66,18 @@ export function ExercisesPage() {
           </Typography>
         )}
         {exercises.data && exercises.data.data.length > 0 && (
-          <Flex as="ul" direction="column" rowGap={20} style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <Flex
+            as="ul"
+            direction="column"
+            rowGap={20}
+            style={{ listStyle: "none", margin: 0, padding: 0 }}
+          >
             {exercises.data.data.map((exercise) => (
               <Card key={exercise.id} as="li">
                 <Card.Header>
                   <Card.Title>{exercise.name}</Card.Title>
                 </Card.Header>
-                <Typography>
-                  {getVisibleParameters(exercise.parameterSchema).map(parameterLabel).join(" · ")}
-                </Typography>
+                <Typography>{exercise.parameterSchema.map(parameterLabel).join(" · ")}</Typography>
                 <Flex columnGap={16} rowGap={8} wrap="wrap" align="center">
                   <Link to="/exercises/$exerciseId" params={{ exerciseId: exercise.id }}>
                     Изменить

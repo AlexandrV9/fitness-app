@@ -5,10 +5,6 @@ const labels: Record<string, string> = {
   reps: "Повторения",
 };
 
-export function getVisibleParameters(schema: ParameterField[]) {
-  return schema.filter((field) => field.key !== "wellbeing_score");
-}
-
 export function parameterLabel(field: ParameterField) {
   return (
     labels[field.key] ??

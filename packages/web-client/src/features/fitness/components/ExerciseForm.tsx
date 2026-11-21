@@ -6,7 +6,7 @@ import { TextInputField, useForm } from "~/features/form";
 import { exercisesService } from "~/shared/api/fitnessService";
 import { Button, Card, Flex, Typography } from "~/shared/ui";
 
-import { getVisibleParameters, parameterLabel } from "../parameters";
+import { parameterLabel } from "../parameters";
 import { EXERCISE_QUERY_KEY, EXERCISES_DETAILS_QUERY_KEY } from "../queries";
 
 import type { Exercise } from "~/shared/api/fitnessTypes";
@@ -46,8 +46,7 @@ export function ExerciseForm({ exercise }: { exercise?: Exercise }) {
         <Typography>
           Параметры подхода —{" "}
           {exercise
-            ? getVisibleParameters(exercise.parameterSchema).map(parameterLabel).join(", ") ||
-              "без параметров"
+            ? exercise.parameterSchema.map(parameterLabel).join(", ") || "без параметров"
             : "вес, повторения"}
           .
         </Typography>
