@@ -1,7 +1,9 @@
-import { Button, Card, Flex, IconButton } from "~/shared/ui";
+import { Fragment } from "react";
+
+import { Button, Card, Divider, Flex, IconButton } from "~/shared/ui";
 import { TrashIcon } from "~/shared/ui/icons";
 
-import { WorkoutSetItem } from "./WorkoutExerciseCard/WorkoutSetItem";
+import { WorkoutSetItem } from "./WorkoutSetItem";
 
 import type { WorkoutExercise, WorkoutSet } from "~/shared/api/fitnessTypes";
 
@@ -35,21 +37,16 @@ export function WorkoutExerciseList({
   onRemoveExercise,
 }: WorkoutExerciseListProps) {
   return (
-    <Flex
-      as="ul"
-      direction="column"
-      rowGap={10}
-      style={{ listStyle: "none", margin: 0, padding: 0 }}
-    >
+    <Flex direction="column" rowGap={10} style={{ listStyle: "none", margin: 0, padding: 0 }}>
       {sortExercisesByPosition(exercises)
         .filter((exercise) => !exercise.isSkipped)
         .map((exercise) => (
-          <Card key={exercise.id} as="li">
-            <Card.Header>
+          <Card key={exercise.id} withPadding={false} withGap={false}>
+            <Card.Header withPadding withBottomBorder align="center">
               <Card.Title>{exercise.name}</Card.Title>
               {!finished && (
                 <IconButton
-                  size="m"
+                  size="l"
                   variant="outline"
                   color="alert"
                   disabled={disabled}
@@ -60,21 +57,23 @@ export function WorkoutExerciseList({
                 </IconButton>
               )}
             </Card.Header>
-            <Card.Body>
+            <Card.Body withPadding>
               <Flex direction="column" rowGap={16} align="center">
-                <Flex direction="column" as="ul" rowGap={16} isFullWidth>
-                  {sortWorkoutSets(exercise.sets).map((set) => (
-                    <WorkoutSetItem
-                      key={set.id}
-                      set={set}
-                      schema={exercise.parameterSchema}
-                      workoutId={workoutId}
-                      exerciseId={exercise.id}
-                      finished={finished}
-                      disabled={disabled}
-                      showIncompleteErrors={showIncompleteErrors}
-                      onRemoveSet={(setId) => onRemoveSet(exercise.id, setId)}
-                    />
+                <Flex direction="column" rowGap={16} isFullWidth>
+                  {sortWorkoutSets(exercise.sets).map((set, index) => (
+                    <Fragment key={set.id}>
+                      {index > 0 && <Divider />}
+                      <WorkoutSetItem
+                        set={set}
+                        schema={exercise.parameterSchema}
+                        workoutId={workoutId}
+                        exerciseId={exercise.id}
+                        finished={finished}
+                        disabled={disabled}
+                        showIncompleteErrors={showIncompleteErrors}
+                        onRemoveSet={(setId) => onRemoveSet(exercise.id, setId)}
+                      />
+                    </Fragment>
                   ))}
                 </Flex>
                 {!finished && (

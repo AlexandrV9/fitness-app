@@ -7,12 +7,13 @@ import "./styles/index.css";
 import { ThemeProvider } from "~/shared/theme";
 import { RouterProvider } from "~/shared/libs";
 import { ToastContainer } from "~/shared/ui";
-import { useDisableZoom } from "~/shared/hooks";
+import { useAppViewport, useDisableZoom } from "~/shared/hooks";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "~/shared/config";
 
 export const App = () => {
   useDisableZoom();
+  useAppViewport();
 
   return (
     <QueryClientProvider client={queryClient}>

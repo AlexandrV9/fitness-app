@@ -1,0 +1,14 @@
+.root {
+  background-color: var(--divider-color, #c4dcd7);
+  flex-shrink: 0;
+}
+
+.horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.vertical {
+  width: 1px;
+  height: 100%;
+}

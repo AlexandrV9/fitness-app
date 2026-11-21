@@ -1,13 +1,14 @@
 .container {
   position: relative;
   flex-shrink: 0;
-  height: 60px;
+  height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 1px solid var(--border-color-default);
 }
 
 .side {
   position: absolute;
-  top: 50%;
+  top: calc(50% + env(safe-area-inset-top, 0px) / 2);
   transform: translateY(-50%);
   display: flex;
   align-items: center;

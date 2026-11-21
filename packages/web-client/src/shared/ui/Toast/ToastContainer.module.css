@@ -1,3 +1,128 @@
-.container {
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  contain: layout;
+  pointer-events: none;
   z-index: 1000;
+}
+
+.container.container {
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  right: auto;
+  width: max-content;
+  max-width: min(480px, calc(100% - 32px));
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.container .toast {
+  --toast-color: var(--base_palette-text-default);
+
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid color-mix(in srgb, var(--toast-color) 35%, var(--border-color-default));
+  border-radius: 25px;
+  background: var(--base_palette-bg-default);
+  color: var(--toast-color);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 10%);
+  font-family: inherit;
+  pointer-events: auto;
+}
+
+.container :global(.Toastify__toast--success) {
+  --toast-color: color-mix(
+    in srgb,
+    var(--base_palette-green_bright) 62%,
+    var(--base_palette-text-default)
+  );
+}
+
+.container :global(.Toastify__toast--error) {
+  --toast-color: color-mix(
+    in srgb,
+    var(--base_palette-alert_default) 75%,
+    var(--base_palette-text-default)
+  );
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.container .toast .closeButton {
+  --custom-button-height: 28px;
+
+  flex-shrink: 0;
+  min-width: 28px;
+  color: inherit;
+  border-radius: 50%;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--border-color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.enter {
+  animation: appear 160ms ease-out both;
+}
+
+.exit {
+  animation: disappear 120ms ease-in both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes disappear {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .exit {
+    animation-duration: 1ms;
+  }
 }

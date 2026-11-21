@@ -246,3 +246,9 @@
   --custom-icon-size: var(--input-icon-size-s, 12px);
   --custom-control-button-size: var(--input-icon-size-s, 12px);
 }
+
+@media (pointer: coarse) {
+  .size .input {
+    font-size: max(16px, 1em);
+  }
+}

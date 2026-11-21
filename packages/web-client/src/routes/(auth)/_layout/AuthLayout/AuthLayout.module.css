@@ -1,9 +1,12 @@
 .page {
+  max-height: var(--app-viewport-height, 100%);
+  transition: max-height 180ms ease-out;
   display: flex;
   justify-content: center;
   flex-grow: 1;
-  height: 100dvh;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--base_palette-grey_2) transparent;
@@ -12,6 +15,16 @@
 
 .page::-webkit-scrollbar {
   width: 6px;
+}
+
+:global(html[data-keyboard-open="true"]) .page {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
 }
 
 .page::-webkit-scrollbar-track {

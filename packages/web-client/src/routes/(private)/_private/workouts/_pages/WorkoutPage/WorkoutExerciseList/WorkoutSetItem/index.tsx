@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { WORKOUT_DETAILS_QUERY_KEY } from "~/features/fitness/queries";
 import { createSetDraft, parseSetDraft } from "~/features/fitness/setValues";
 import { workoutsService } from "~/shared/api/fitnessService";
-import { Card, Flex, IconButton } from "~/shared/ui";
+import { Flex, IconButton, Typography } from "~/shared/ui";
 import { CheckIcon, CloseIcon, PencilIcon, TrashIcon } from "~/shared/ui/icons";
 import { toast } from "~/shared/ui/Toast";
 
@@ -118,9 +118,9 @@ export function WorkoutSetItem({
   }
 
   return (
-    <Card as="li">
-      <Card.Header>
-        <Card.Title>Подход {set.setNumber}</Card.Title>
+    <Flex direction="column" isFullWidth rowGap={16}>
+      <Flex justify="space-between" isFullWidth>
+        <Typography variant="h_2">Подход {set.setNumber}</Typography>
         <Flex align="center" columnGap={12}>
           {finished && editing ? (
             <>
@@ -148,7 +148,7 @@ export function WorkoutSetItem({
           ) : (
             <>
               <IconButton
-                size="m"
+                size="l"
                 variant="outline"
                 color="alert"
                 disabled={busy}
@@ -162,7 +162,7 @@ export function WorkoutSetItem({
               </IconButton>
               {finished ? (
                 <IconButton
-                  size="m"
+                  size="l"
                   variant="outline"
                   color="primary"
                   disabled={busy}
@@ -173,7 +173,7 @@ export function WorkoutSetItem({
                 </IconButton>
               ) : (
                 <IconButton
-                  size="m"
+                  size="l"
                   variant="default"
                   color="primary"
                   disabled={busy || !dirty || Object.keys(parsed.errors).length > 0}
@@ -186,25 +186,23 @@ export function WorkoutSetItem({
             </>
           )}
         </Flex>
-      </Card.Header>
-      <Card.Body>
-        <Flex direction="column" rowGap={8} justify="start" align="normal" isFullWidth>
-          {schema.map((field) => (
-            <WorkoutSetField
-              key={field.key}
-              field={field}
-              value={draft[field.key] ?? ""}
-              error={fieldErrors[field.key]}
-              disabled={fieldsDisabled}
-              onChange={(value) => {
-                version.current += 1;
-                setDraft((previous) => ({ ...previous, [field.key]: value }));
-                setDirty(true);
-              }}
-            />
-          ))}
-        </Flex>
-      </Card.Body>
-    </Card>
+      </Flex>
+      <Flex direction="column" rowGap={8} justify="start" align="normal" isFullWidth>
+        {schema.map((field) => (
+          <WorkoutSetField
+            key={field.key}
+            field={field}
+            value={draft[field.key] ?? ""}
+            error={fieldErrors[field.key]}
+            disabled={fieldsDisabled}
+            onChange={(value) => {
+              version.current += 1;
+              setDraft((previous) => ({ ...previous, [field.key]: value }));
+              setDirty(true);
+            }}
+          />
+        ))}
+      </Flex>
+    </Flex>
   );
 }

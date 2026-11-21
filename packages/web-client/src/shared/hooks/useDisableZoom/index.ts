@@ -23,6 +23,13 @@ export function useDisableZoom() {
     };
 
     const handleTouchEnd = (event: TouchEvent) => {
+      // Не мешаем нативному выделению текста и перемещению курсора в полях.
+      if (
+        event.target instanceof Element &&
+        event.target.closest("input, textarea, [contenteditable]")
+      ) {
+        return;
+      }
       const now = Date.now();
 
       if (!isScrolling && now - lastTouchEnd <= 300) {

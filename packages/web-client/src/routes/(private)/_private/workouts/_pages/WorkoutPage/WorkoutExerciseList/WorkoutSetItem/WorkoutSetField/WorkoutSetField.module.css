@@ -1,0 +1,24 @@
+.inputWrapper {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  align-items: center;
+  gap: 8px;
+}
+
+.label {
+  min-width: 0;
+}
+
+.controls {
+  min-width: 0;
+}
+
+.stepButton {
+  touch-action: manipulation;
+  flex-shrink: 0;
+}

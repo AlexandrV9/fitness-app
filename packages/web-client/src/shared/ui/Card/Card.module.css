@@ -1,7 +1,32 @@
 .card {
   border-radius: 8px;
-  padding: 16px;
   min-width: 0;
+
+  &.withPadding {
+    padding: 16px;
+  }
+
+  &.withGap {
+    gap: 16px;
+  }
+}
+
+.card__header {
+  gap: 16px;
+
+  &.withPadding {
+    padding: 16px;
+  }
+
+  &.withBottomBorder {
+    border-bottom: 1px solid var(--border-color-default, #c4dcd7);
+  }
+}
+
+.card__body {
+  &.withPadding {
+    padding: 16px;
+  }
 }
 
 .variant_outline {

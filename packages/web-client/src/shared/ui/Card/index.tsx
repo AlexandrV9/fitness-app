@@ -4,7 +4,7 @@ import { Flex } from "../Flex";
 import { Typography } from "../Typography";
 import styles from "./Card.module.css";
 
-import type { JSX, ReactNode } from "react";
+import type { CSSProperties, JSX, ReactNode } from "react";
 
 export const CardVariant = {
   outline: "outline",
@@ -16,16 +16,30 @@ export type CardProps = {
   variant?: keyof typeof CardVariant;
   children: ReactNode;
   className?: string;
+  withPadding?: boolean;
+  withGap?: boolean;
 };
 
-export function Card({ as = "div", variant = "outline", children, className }: CardProps) {
+export function Card({
+  as = "div",
+  variant = "outline",
+  children,
+  className,
+  withGap = true,
+  withPadding = true,
+}: CardProps) {
   return (
     <Flex
       as={as}
       direction="column"
-      rowGap={16}
       isFullWidth
-      className={cx(styles.card, styles[`variant_${variant}`], className)}
+      className={cx(
+        styles.card,
+        styles[`variant_${variant}`],
+        withPadding && styles.withPadding,
+        withGap && styles.withGap,
+        className,
+      )}
     >
       {children}
     </Flex>
@@ -38,20 +52,46 @@ const Title = ({ children }: CardTitleProps) => {
   return <Typography variant="h_2">{children}</Typography>;
 };
 
-export type CardHeaderProps = { children: ReactNode };
+export type CardHeaderProps = {
+  children: ReactNode;
+  className?: string;
+  withPadding?: boolean;
+  withBottomBorder?: boolean;
+  align?: CSSProperties["alignItems"];
+};
 
-const Header = ({ children }: CardHeaderProps) => {
+const Header = ({
+  children,
+  className,
+  withPadding = false,
+  withBottomBorder = false,
+  align,
+}: CardHeaderProps) => {
   return (
-    <Flex justify="space-between" isFullWidth>
+    <Flex
+      justify="space-between"
+      isFullWidth
+      align={align}
+      className={cx(
+        styles.card__header,
+        className,
+        withPadding && styles.withPadding,
+        withBottomBorder && styles.withBottomBorder,
+      )}
+    >
       {children}
     </Flex>
   );
 };
 
-export type CardBodyProps = { children: ReactNode };
+export type CardBodyProps = { children: ReactNode; className?: string; withPadding?: boolean };
 
-const Body = ({ children }: CardBodyProps) => {
-  return children;
+const Body = ({ children, className, withPadding = false }: CardBodyProps) => {
+  return (
+    <div className={cx(styles.card__body, className, withPadding && styles.withPadding)}>
+      {children}
+    </div>
+  );
 };
 
 Card.Header = Header;
