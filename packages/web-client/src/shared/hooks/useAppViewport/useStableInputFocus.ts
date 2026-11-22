@@ -1,56 +1,71 @@
 import { useEffect } from "react";
 
-export function isTextField(element: EventTarget | null): element is HTMLElement {
-  if (element instanceof HTMLElement && element.isContentEditable) return true;
-  if (element instanceof HTMLTextAreaElement) return !element.readOnly && !element.disabled;
-  return (
-    element instanceof HTMLInputElement &&
-    !element.readOnly &&
-    !element.disabled &&
-    ["text", "search", "email", "password", "tel", "url", "number"].includes(element.type)
-  );
-}
+import { COARSE_POINTER_QUERY } from "./constants";
+import { isTextField } from "./isTextField";
 
 function getField(target: EventTarget | null) {
-  if (!(target instanceof Element)) return null;
-  const element = target.closest("input, textarea, [contenteditable], label");
+  if (!(target instanceof Element)) {
+    return null;
+  }
+
+  const element = target.closest("input, textarea, [contenteditable], label, a, button, select");
+
   const field = element instanceof HTMLLabelElement ? element.control : element;
-  return isTextField(field) ? field : null;
+
+  return isTextField(field)
+    ? { field, fromLabel: element instanceof HTMLLabelElement }
+    : null;
 }
 
+/** Prevent Safari from scrolling the whole window when focusing text fields. */
 export function useStableInputFocus() {
   useEffect(() => {
-    if (!matchMedia("(any-pointer: coarse)").matches) return;
-    let touch: { field: HTMLElement; x: number; y: number } | null = null;
+    if (!matchMedia(COARSE_POINTER_QUERY).matches) return;
+
+    let touch: { field: HTMLElement; fromLabel: boolean; x: number; y: number } | null = null;
     let refocusing = false;
+
     const start = (event: TouchEvent) => {
-      const field = getField(event.target);
+      const target = getField(event.target);
       const point = event.touches[0];
       touch =
-        field && point && event.touches.length === 1
-          ? { field, x: point.clientX, y: point.clientY }
+        target && point && event.touches.length === 1
+          ? { ...target, x: point.clientX, y: point.clientY }
           : null;
     };
+
     const move = (event: TouchEvent) => {
       const point = event.touches[0];
       if (!point || !touch) return;
       if (Math.hypot(point.clientX - touch.x, point.clientY - touch.y) > 8) touch = null;
     };
+
     const cancel = () => {
       touch = null;
     };
+
     const end = (event: TouchEvent) => {
-      const field = touch?.field;
+      const target = touch;
       touch = null;
-      if (!field || document.activeElement === field || event.defaultPrevented) return;
-      // Нативный фокус Safari центрирует всё окно даже для уже видимого поля.
+      if (!target || event.defaultPrevented) return;
+      // A label can focus its control again even when the keyboard was dismissed.
+      if (document.activeElement === target.field && !target.fromLabel) return;
       event.preventDefault();
-      field.focus({ preventScroll: true });
+      target.field.focus({ preventScroll: true });
     };
+
+    const click = (event: MouseEvent) => {
+      const target = getField(event.target);
+      if (!target?.fromLabel || event.defaultPrevented) return;
+      // Cancel native label activation, which focuses without preventScroll.
+      event.preventDefault();
+      target.field.focus({ preventScroll: true });
+    };
+
     const blur = (event: FocusEvent) => {
       const next = event.relatedTarget;
       if (!isTextField(next) || refocusing) return;
-      // Системные стрелки клавиатуры должны прокручивать список, а не окно.
+      // Keyboard next/prev should scroll the list, not the window.
       refocusing = true;
       try {
         next.focus({ preventScroll: true });
@@ -58,17 +73,21 @@ export function useStableInputFocus() {
         refocusing = false;
       }
     };
+
     document.addEventListener("touchstart", start, { capture: true, passive: true });
     document.addEventListener("touchmove", move, { capture: true, passive: true });
     document.addEventListener("touchend", end, { capture: true, passive: false });
     document.addEventListener("touchcancel", cancel, true);
     document.addEventListener("blur", blur, true);
+    document.addEventListener("click", click, true);
+
     return () => {
       document.removeEventListener("touchstart", start, true);
       document.removeEventListener("touchmove", move, true);
       document.removeEventListener("touchend", end, true);
       document.removeEventListener("touchcancel", cancel, true);
       document.removeEventListener("blur", blur, true);
+      document.removeEventListener("click", click, true);
     };
   }, []);
 }
