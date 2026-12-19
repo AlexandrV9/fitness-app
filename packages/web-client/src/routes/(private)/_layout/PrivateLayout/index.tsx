@@ -1,6 +1,6 @@
 import { Outlet } from "@tanstack/react-router";
 
-import { SignOutButton, useAuthStore } from "~/features/auth";
+import { useAuthStore } from "~/features/auth";
 import { ScrollArea, Typography } from "~/shared/ui";
 import { Header, NavBar, useHeaderLeftContent, useHeaderRightContent } from "~/widgets";
 
@@ -11,7 +11,7 @@ export function PrivateLayout() {
   const login = useAuthStore((state) => state.user?.login);
 
   useHeaderLeftContent(<Typography>{login}</Typography>);
-  useHeaderRightContent(<SignOutButton />);
+  useHeaderRightContent(null);
 
   if (status === "UNAUTHENTICATED") {
     return null;

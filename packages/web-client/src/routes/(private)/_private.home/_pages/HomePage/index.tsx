@@ -38,6 +38,7 @@ export function HomePage() {
     schema: startWorkoutSchema,
     defaultValues: { templateId: "" },
   });
+
   const templateId = watch("templateId");
 
   const {

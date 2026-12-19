@@ -5,6 +5,7 @@ import {
   type SelectRootProps,
 } from "@ark-ui/react/select";
 import cn from "clsx";
+import { isEqual } from "es-toolkit";
 import {
   Fragment,
   useEffect,
@@ -45,9 +46,6 @@ const defaultPositioning: SelectRootProps<ObjectOption>["positioning"] = {
   flip: false,
   fitViewport: true,
 };
-
-const isEqual = (left: unknown, right: unknown) =>
-  JSON.stringify(left) === JSON.stringify(right);
 
 export const Select = <T extends Value>({
   value: initialValue,

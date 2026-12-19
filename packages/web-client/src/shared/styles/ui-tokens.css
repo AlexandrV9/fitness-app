@@ -372,9 +372,16 @@
   --button-text-color-default-on_primary: var(--base_palette-text-inverse);
   --button-text-color-default-on_accent: var(--base_palette-text-inverse);
   --button-bg-color-disable-all_accept_alert: #2f2f2f;
+  --button-bg-color-disable-secondary: #2f2f2f;
+  --button-bg-color-disable-accent: #2f2f2f;
+  --button-bg-color-disable-alert: #4a2420;
   --button-border-color-disable-all_accept_alert: #3a3a3a;
+  --button-border-color-disable-alert: #7a3b34;
+  --button-border-color-active-accent_inverse: var(--base_palette-white);
+  --button-border-color-active-link: var(--base_palette-white);
   --button-text-color-disable-on_all: #9a9a9a;
   --button-text-color-disable-all_accept_alert: #9a9a9a;
+  --button-text-color-disable-alert: #b86c64;
 
   --switch-knob-on: var(--base_palette-black);
   --switch-knob-off: var(--base_palette-primary_3);

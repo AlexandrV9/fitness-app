@@ -7,15 +7,18 @@ import { authManager } from "../../AuthManager";
 
 export const SignOutButton = () => {
   const navigate = useNavigate();
+
   const hasPendingChanges = useIsMutating() > 0;
+
   const { mutate, isPending } = useMutation({
     mutationFn: () => authManager.signOut(),
     onSuccess: () => navigate({ to: "/signin" }),
   });
+
   return (
     <Button
       type="button"
-      size="m"
+      size="l"
       variant="outline"
       disabled={isPending || hasPendingChanges}
       onClick={() => {

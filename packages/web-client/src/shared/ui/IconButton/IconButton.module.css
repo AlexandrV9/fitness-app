@@ -11,7 +11,7 @@
   box-sizing: border-box;
 
   &:disabled .badge {
-    background-color: var(--base_palette-white);
+    background-color: var(--base_palette-bg-default);
   }
 
   &.button {

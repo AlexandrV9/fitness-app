@@ -81,6 +81,7 @@ export function TemplateSelectField<TFieldValues extends FieldValues>({
   return (
     <Select
       {...fieldProps}
+      buttonSize="l"
       value={selectedOption}
       label="Выберите тренировку"
       placeholder="Выберите шаблон"
