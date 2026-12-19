@@ -73,11 +73,11 @@ export const SignUpForm = () => {
         autoComplete="new-password"
         fullWidth
       />
-      <Flex direction="column" className={styles.bottomContent}>
+      <Flex direction="column" className={styles.bottomContent} align="center">
         <Button type="submit" disabled={isPending} fullWidth>
           {isPending ? "Создание..." : "Создать аккаунт"}
         </Button>
-        <Typography variant="text_3">
+        <Typography variant="text_2">
           Уже есть аккаунт? <Link to="/signin">Войти</Link>
         </Typography>
       </Flex>

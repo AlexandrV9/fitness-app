@@ -12,7 +12,9 @@ export function useUncontrolled<T>({
   onChange,
 }: UseUncontrolledParams<T>): [T, (next: T) => void] {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue as T);
+
   const isControlled = value !== undefined;
+
   const currentValue = isControlled ? (value as T) : uncontrolledValue;
 
   const setValue = useCallback(

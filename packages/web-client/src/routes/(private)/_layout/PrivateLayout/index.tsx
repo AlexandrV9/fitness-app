@@ -1,7 +1,7 @@
 import { Outlet } from "@tanstack/react-router";
 
 import { SignOutButton, useAuthStore } from "~/features/auth";
-import { Typography } from "~/shared/ui";
+import { ScrollArea, Typography } from "~/shared/ui";
 import { Header, NavBar, useHeaderLeftContent, useHeaderRightContent } from "~/widgets";
 
 import styles from "./PrivateLayout.module.css";
@@ -18,11 +18,12 @@ export function PrivateLayout() {
   }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.root}>
+      <div className={styles.topSafeArea} />
       <Header />
-      <main className={styles.main}>
+      <ScrollArea as="main" className={styles.main}>
         <Outlet />
-      </main>
+      </ScrollArea>
       <NavBar />
     </div>
   );

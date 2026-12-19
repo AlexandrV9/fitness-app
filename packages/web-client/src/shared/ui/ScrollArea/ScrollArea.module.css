@@ -1,0 +1,48 @@
+.root {
+  min-width: 0;
+  min-height: 0;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--base_palette-grey_2) transparent;
+}
+
+.vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.both {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.root {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--base_palette-grey_2);
+    border-radius: var(--radius-control, 960px);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--base_palette-grey_1);
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}

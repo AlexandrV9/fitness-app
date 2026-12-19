@@ -35,9 +35,7 @@ export function refreshSession(refreshToken: string): Promise<AuthSessionDTO> {
 
 function expireSession() {
   tokenManager.clearTokens();
-
   const redirect = window.location.pathname + window.location.search;
-
   window.location.replace("/signin?redirect=" + encodeURIComponent(redirect));
 }
 
@@ -51,6 +49,7 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const original = error.config as (typeof error.config & { _isRetry?: boolean }) | undefined;
+    
     if (
       error.response?.status !== 401 ||
       !original ||

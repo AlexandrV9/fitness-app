@@ -4,7 +4,16 @@ import { useState } from "react";
 
 import { formatDate } from "~/features/fitness/parameters";
 import { workoutsQueryOptions } from "~/features/fitness/queries";
-import { Card, Flex, PageContent, Pagination, QueryFeedback, Typography } from "~/shared/ui";
+import {
+  Card,
+  EmptyState,
+  Flex,
+  PageContent,
+  Pagination,
+  QueryFeedback,
+  Typography,
+} from "~/shared/ui";
+import { VersionIcon } from "~/shared/ui/icons";
 
 export function HistoryPage() {
   const [page, setPage] = useState(0);
@@ -17,7 +26,17 @@ export function HistoryPage() {
       <PageContent.Body>
         <QueryFeedback {...workouts} onRetry={() => workouts.refetch()} />
         {workouts.data?.data.length === 0 && (
-          <Typography>Здесь появятся ваши тренировки.</Typography>
+          <EmptyState.Root>
+            <EmptyState.Content>
+              <EmptyState.Indicator>
+                <VersionIcon size={48} />
+              </EmptyState.Indicator>
+              <Flex direction="column" align="center" rowGap={6}>
+                <EmptyState.Title>Пока нет тренировок</EmptyState.Title>
+                <EmptyState.Description>Здесь появятся ваши тренировки.</EmptyState.Description>
+              </Flex>
+            </EmptyState.Content>
+          </EmptyState.Root>
         )}
         {workouts.data && workouts.data.data.length > 0 && (
           <Flex as="ul" direction="column" rowGap={20} style={{ listStyle: "none", margin: 0, padding: 0 }}>

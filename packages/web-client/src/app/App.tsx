@@ -1,15 +1,15 @@
 import "~/shared/config/axios";
-import "~/shared/styles/variable.css";
 import "./styles/normalize.css";
-import "./styles/css-ios-pwa-viewport.css";
+import "~/shared/styles/variable.css";
 import "./styles/index.css";
-
-import { ThemeProvider } from "~/shared/theme";
-import { RouterProvider } from "~/shared/libs";
-import { ToastContainer } from "~/shared/ui";
-import { useAppViewport, useDisableZoom } from "~/shared/hooks";
 import { QueryClientProvider } from "@tanstack/react-query";
+
 import { queryClient } from "~/shared/config";
+import { useAppViewport, useDisableZoom } from "~/shared/hooks";
+import { ThemeProvider } from "~/shared/theme";
+import { ToastContainer } from "~/shared/ui";
+
+import { RouterProvider } from "./RouterProvider";
 
 export const App = () => {
   useDisableZoom();

@@ -1,45 +1,18 @@
-.page {
-  max-height: var(--app-viewport-height, 100%);
-  transition: max-height 180ms ease-out;
+.root {
   display: flex;
-  justify-content: center;
-  flex-grow: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--base_palette-grey_2) transparent;
-  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  flex-direction: column;
+  height: 100%;
 }
 
-.page::-webkit-scrollbar {
-  width: 6px;
+.main {
+  flex: 1 1 auto;
+  padding: var(--number-main-1);
 }
 
-:global(html[data-keyboard-open="true"]) .page {
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page {
-    transition: none;
-  }
-}
-
-.page::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.page::-webkit-scrollbar-thumb {
-  background: var(--base_palette-grey_2);
-  border-radius: var(--radius-control, 960px);
-}
-
-.page::-webkit-scrollbar-thumb:hover {
-  background: var(--base_palette-grey_1);
-}
-
-.page::-webkit-scrollbar-corner {
-  background: transparent;
+.topSafeArea {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: max(12px, var(--safe-area-inset-top));
+  background-color: var(--base_palette-bg-default);
 }

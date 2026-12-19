@@ -11,18 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as authAuthRouteImport } from './routes/(auth)/_auth'
 import { Route as privatePrivateRouteImport } from './routes/(private)/_private'
-import { Route as privatePrivateIndexRouteImport } from './routes/(private)/_private/index'
+import { Route as privatePrivateIndexRouteImport } from './routes/(private)/_private.index'
 import { Route as authAuthSigninIndexRouteImport } from './routes/(auth)/_auth.signin/index'
 import { Route as authAuthSignupIndexRouteImport } from './routes/(auth)/_auth.signup/index'
-import { Route as privatePrivateExercisesIndexRouteImport } from './routes/(private)/_private/exercises/index'
-import { Route as privatePrivateExercisesExerciseIdRouteImport } from './routes/(private)/_private/exercises/$exerciseId'
-import { Route as privatePrivateExercisesNewRouteImport } from './routes/(private)/_private/exercises/new'
-import { Route as privatePrivateSettingsIndexRouteImport } from './routes/(private)/_private/settings/index'
-import { Route as privatePrivateTemplatesIndexRouteImport } from './routes/(private)/_private/templates/index'
-import { Route as privatePrivateTemplatesTemplateIdRouteImport } from './routes/(private)/_private/templates/$templateId'
-import { Route as privatePrivateTemplatesNewRouteImport } from './routes/(private)/_private/templates/new'
-import { Route as privatePrivateWorkoutsIndexRouteImport } from './routes/(private)/_private/workouts/index'
-import { Route as privatePrivateWorkoutsWorkoutIdRouteImport } from './routes/(private)/_private/workouts/$workoutId'
+import { Route as privatePrivateExercisesIndexRouteImport } from './routes/(private)/_private.exercises/index'
+import { Route as privatePrivateExercisesExerciseIdRouteImport } from './routes/(private)/_private.exercises/$exerciseId'
+import { Route as privatePrivateExercisesNewRouteImport } from './routes/(private)/_private.exercises/new'
+import { Route as privatePrivateHomeIndexRouteImport } from './routes/(private)/_private.home/index'
+import { Route as privatePrivateSettingsIndexRouteImport } from './routes/(private)/_private.settings/index'
+import { Route as privatePrivateTemplatesIndexRouteImport } from './routes/(private)/_private.templates/index'
+import { Route as privatePrivateTemplatesTemplateIdRouteImport } from './routes/(private)/_private.templates/$templateId'
+import { Route as privatePrivateTemplatesNewRouteImport } from './routes/(private)/_private.templates/new'
+import { Route as privatePrivateWorkoutsIndexRouteImport } from './routes/(private)/_private.workouts/index'
+import { Route as privatePrivateWorkoutsWorkoutIdRouteImport } from './routes/(private)/_private.workouts/$workoutId'
 
 const authAuthRoute = authAuthRouteImport.update({
   id: '/(auth)/_auth',
@@ -65,6 +66,11 @@ const privatePrivateExercisesNewRoute =
     path: '/exercises/new',
     getParentRoute: () => privatePrivateRoute,
   } as any)
+const privatePrivateHomeIndexRoute = privatePrivateHomeIndexRouteImport.update({
+  id: '/home/',
+  path: '/home/',
+  getParentRoute: () => privatePrivateRoute,
+} as any)
 const privatePrivateSettingsIndexRoute =
   privatePrivateSettingsIndexRouteImport.update({
     id: '/settings/',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/signin/': typeof authAuthSigninIndexRoute
   '/signup/': typeof authAuthSignupIndexRoute
   '/exercises/': typeof privatePrivateExercisesIndexRoute
+  '/home/': typeof privatePrivateHomeIndexRoute
   '/settings/': typeof privatePrivateSettingsIndexRoute
   '/templates/': typeof privatePrivateTemplatesIndexRoute
   '/workouts/': typeof privatePrivateWorkoutsIndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/signin': typeof authAuthSigninIndexRoute
   '/signup': typeof authAuthSignupIndexRoute
   '/exercises': typeof privatePrivateExercisesIndexRoute
+  '/home': typeof privatePrivateHomeIndexRoute
   '/settings': typeof privatePrivateSettingsIndexRoute
   '/templates': typeof privatePrivateTemplatesIndexRoute
   '/workouts': typeof privatePrivateWorkoutsIndexRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/(auth)/_auth/signin/': typeof authAuthSigninIndexRoute
   '/(auth)/_auth/signup/': typeof authAuthSignupIndexRoute
   '/(private)/_private/exercises/': typeof privatePrivateExercisesIndexRoute
+  '/(private)/_private/home/': typeof privatePrivateHomeIndexRoute
   '/(private)/_private/settings/': typeof privatePrivateSettingsIndexRoute
   '/(private)/_private/templates/': typeof privatePrivateTemplatesIndexRoute
   '/(private)/_private/workouts/': typeof privatePrivateWorkoutsIndexRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/signin/'
     | '/signup/'
     | '/exercises/'
+    | '/home/'
     | '/settings/'
     | '/templates/'
     | '/workouts/'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/signup'
     | '/exercises'
+    | '/home'
     | '/settings'
     | '/templates'
     | '/workouts'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/(auth)/_auth/signin/'
     | '/(auth)/_auth/signup/'
     | '/(private)/_private/exercises/'
+    | '/(private)/_private/home/'
     | '/(private)/_private/settings/'
     | '/(private)/_private/templates/'
     | '/(private)/_private/workouts/'
@@ -255,6 +267,13 @@ declare module '@tanstack/react-router' {
       path: '/exercises/new'
       fullPath: '/exercises/new'
       preLoaderRoute: typeof privatePrivateExercisesNewRouteImport
+      parentRoute: typeof privatePrivateRoute
+    }
+    '/(private)/_private/home/': {
+      id: '/(private)/_private/home/'
+      path: '/home'
+      fullPath: '/home/'
+      preLoaderRoute: typeof privatePrivateHomeIndexRouteImport
       parentRoute: typeof privatePrivateRoute
     }
     '/(private)/_private/settings/': {
@@ -324,6 +343,7 @@ interface privatePrivateRouteChildren {
   privatePrivateTemplatesNewRoute: typeof privatePrivateTemplatesNewRoute
   privatePrivateWorkoutsWorkoutIdRoute: typeof privatePrivateWorkoutsWorkoutIdRoute
   privatePrivateExercisesIndexRoute: typeof privatePrivateExercisesIndexRoute
+  privatePrivateHomeIndexRoute: typeof privatePrivateHomeIndexRoute
   privatePrivateSettingsIndexRoute: typeof privatePrivateSettingsIndexRoute
   privatePrivateTemplatesIndexRoute: typeof privatePrivateTemplatesIndexRoute
   privatePrivateWorkoutsIndexRoute: typeof privatePrivateWorkoutsIndexRoute
@@ -339,6 +359,7 @@ const privatePrivateRouteChildren: privatePrivateRouteChildren = {
   privatePrivateTemplatesNewRoute: privatePrivateTemplatesNewRoute,
   privatePrivateWorkoutsWorkoutIdRoute: privatePrivateWorkoutsWorkoutIdRoute,
   privatePrivateExercisesIndexRoute: privatePrivateExercisesIndexRoute,
+  privatePrivateHomeIndexRoute: privatePrivateHomeIndexRoute,
   privatePrivateSettingsIndexRoute: privatePrivateSettingsIndexRoute,
   privatePrivateTemplatesIndexRoute: privatePrivateTemplatesIndexRoute,
   privatePrivateWorkoutsIndexRoute: privatePrivateWorkoutsIndexRoute,

@@ -1,24 +1,11 @@
 @import "./ui-tokens.css";
 
 :root {
-  color-scheme: light dark;
-  font-family: var(--fonts-font-family-default), system-ui, sans-serif;
-  line-height: 1.5;
-}
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
 
-html,
-body,
-#root {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--base_palette-bg-default);
-  color: var(--base_palette-text-default);
-}
-
-button,
-input {
-  font: inherit;
+  --header-height: 60px;
+  --navbar-height: 60px;
 }

@@ -1,0 +1,9 @@
+.root {
+  height: 100%;
+  padding: 16px;
+}
+
+.code {
+  font-size: 64px;
+  line-height: 1;
+}

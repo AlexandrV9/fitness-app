@@ -5,25 +5,27 @@ import { navItems } from "./constants";
 import { NavBarItem } from "./Item";
 import styles from "./NavBar.module.css";
 
-import type { CSSProperties, HTMLAttributes } from "react";
+import type { HTMLAttributes } from "react";
 
-export type NavBarProps = HTMLAttributes<HTMLElement>;
+export type NavBarProps = HTMLAttributes<HTMLDivElement>;
 
 export function NavBar({ className, ...props }: NavBarProps) {
   const location = useLocation();
 
   return (
-    <nav aria-label="Основная навигация" className={clsx(styles.root, className)} {...props}>
-      <ul className={styles.list} style={{ "--nav-items-count": navItems.length } as CSSProperties}>
-        {navItems.map((item) => (
-          <NavBarItem
-            key={item.id}
-            {...item}
-            isActive={checkIsActive(item.href, location.pathname)}
-          />
-        ))}
-      </ul>
-    </nav>
+    <div className={clsx(styles.root, className)} {...props}>
+      <nav className={styles.content}>
+        <ul className={styles.list}>
+          {navItems.map((item) => (
+            <NavBarItem
+              key={item.id}
+              {...item}
+              isActive={checkIsActive(item.href, location.pathname)}
+            />
+          ))}
+        </ul>
+      </nav>
+    </div>
   );
 }
 

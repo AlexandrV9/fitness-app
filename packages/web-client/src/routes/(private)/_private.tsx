@@ -8,7 +8,10 @@ import { PrivateLayout } from "./_layout/PrivateLayout";
 export const Route = createFileRoute("/(private)/_private")({
   beforeLoad: async ({ location }) => {
     if (useAuthStore.getState().status === "AUTHENTICATED") return;
-    if (!(await authManager.checkAuth())) {
+
+    const isAuth = await authManager.checkAuth();
+
+    if (!isAuth) {
       throw redirect({
         to: "/signin",
         search: { redirect: buildLocationRedirectPath(location) },

@@ -12,7 +12,7 @@ export const navItems: NavBarItemConfig[] = [
   {
     id: "nav_item_home",
     title: "Home",
-    href: "/",
+    href: "/home",
     icon: HomeIcon,
   },
   {

@@ -7,20 +7,85 @@
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
     <title>Fitness App</title>
-    <meta name="description" content="Fitness App — тренировки, упражнения и шаблоны." />
+    <meta name="description" content="Fitness App" />
 
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Fitness" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="theme-color" content="#111111" />
     <meta name="msapplication-TileColor" content="#111111" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/logo-180x180.png" />
     <link rel="manifest" href="/manifest.json" />
+
+    <script>
+      if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
+        const offset = Math.max(0, screen.height - window.innerHeight);
+        document.documentElement.style.setProperty("--status-bar-height", offset + "px");
+      }
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background-color: #ffffff;
+      }
+
+      .boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: var(--status-bar-height, 0px);
+        background-color: #ffffff;
+        transition: opacity 150ms ease-out;
+      }
+
+      .boot-loader_hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loader {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #d0d0d0;
+        border-top-color: #111111;
+        border-radius: 50%;
+        animation: rotate 0.7s linear infinite;
+      }
+
+      @keyframes rotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body,
+        .boot-loader {
+          background-color: #111111;
+        }
+
+        .loader {
+          border-color: #3a3a3a;
+          border-top-color: #ffffff;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot-loader" class="boot-loader">
+      <div class="loader"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

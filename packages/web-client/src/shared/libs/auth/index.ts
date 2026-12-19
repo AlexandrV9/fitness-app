@@ -1,1 +1,1 @@
-export * from "./tokenManager";
+export { tokenManager } from "./tokenManager";

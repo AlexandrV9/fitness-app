@@ -1,3 +1,5 @@
-export { RouterProvider } from "./RouterProvider";
-export type { RouterContext } from "./RouterProvider/types";
+export type { RouterContext } from "./types";
+
 export { buildLocationRedirectPath } from "./buildLocationRedirectPath";
+export { NotFoundComponent } from "./NotFoundComponent";
+export { PendingComponent } from "./PendingComponent";

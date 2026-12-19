@@ -14,3 +14,5 @@ export * from "./Minus";
 export * from "./Trash";
 export * from "./Pencil";
 export * from "./Close";
+export * from "./EmptyBox";
+export * from "./Version";

@@ -75,7 +75,7 @@ export const SignInForm = () => {
         <Button type="submit" disabled={isPending} fullWidth>
           {isPending ? "Вход..." : "Войти"}
         </Button>
-        <Typography variant="text_1" className={styles.linkRow}>
+        <Typography variant="text_2">
           Нет аккаунта? <Link to="/signup">Зарегистрироваться</Link>
         </Typography>
       </Flex>

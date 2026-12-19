@@ -13,3 +13,5 @@ export * from "./Select";
 export * from "./Switch";
 export * from "./Card";
 export * from "./Divider";
+export * from "./EmptyState";
+export * from "./ScrollArea";

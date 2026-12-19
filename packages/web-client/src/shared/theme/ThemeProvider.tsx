@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { ThemeContext } from "./context";
+
+import { THEME_STORAGE_KEY } from "../constants";
 import { THEMES } from "./constants";
+import { ThemeContext } from "./context";
 import {
   applyResolvedTheme,
   getInitialThemePreference,
   getSystemTheme,
   resolveTheme,
 } from "./utils";
+
 import type { Theme } from "./types";
-import { THEME_STORAGE_KEY } from "../constants";
 
 export type ThemeProviderProps = {
   children: ReactNode;

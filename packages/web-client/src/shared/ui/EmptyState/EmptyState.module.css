@@ -1,0 +1,28 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 48px 16px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+}
+
+.indicator {
+  display: grid;
+  place-items: center;
+  color: var(--base_palette-text-fourth);
+}
+
+.title {
+  color: var(--base_palette-text-default);
+}
+
+.description {
+  color: var(--base_palette-text-secondary);
+}

@@ -1,6 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import z from "zod";
+
 import { authManager, useAuthStore } from "~/features/auth";
+
 import { AuthLayout } from "./_layout/AuthLayout";
 
 export const Route = createFileRoute("/(auth)/_auth")({

@@ -15,8 +15,8 @@ import {
   type MouseEvent,
 } from "react";
 
-import { useInView } from "~/shared/libs/useInView";
-import { useUncontrolled } from "~/shared/libs/useUncontrolled";
+import { useInView } from "~/shared/hooks/useInView";
+import { useUncontrolled } from "~/shared/hooks/useUncontrolled";
 
 import { Button } from "../Button";
 import { Content as DropdownContent, Trigger as DropdownTrigger } from "../Dropdown";
