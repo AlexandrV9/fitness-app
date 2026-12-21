@@ -1,0 +1,38 @@
+.container {
+  width: var(--skeleton-width);
+  height: var(--skeleton-height);
+  border-radius: var(--skeleton-border-radius);
+
+  --skeleton-base-background: var(
+    --custom-skeleton-base-background,
+    var(--base_palette-primary_4_opacity_20, rgb(99 143 131 / 20%))
+  );
+  --skeleton-highlight-background: var(
+    --custom-skeleton-highlight-background,
+    var(--base_palette-primary_4_opacity_10, rgb(99 143 131 / 10%))
+  );
+  --skeleton-border-radius: var(
+    --custom-skeleton-border-radius,
+    var(--skeleton-color-radius, 6px)
+  );
+
+  animation: pulse 2s infinite;
+
+  &.fullWidth {
+    width: 100%;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    background: var(--skeleton-base-background);
+  }
+
+  50% {
+    background: var(--skeleton-highlight-background);
+  }
+
+  100% {
+    background: var(--skeleton-base-background);
+  }
+}

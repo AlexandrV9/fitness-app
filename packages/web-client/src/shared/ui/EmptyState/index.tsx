@@ -38,10 +38,15 @@ function Description({ children, className }: EmptyStatePartProps) {
   );
 }
 
+function Actions({ children, className }: EmptyStatePartProps) {
+  return <div className={cx(styles.actions, className)}>{children}</div>;
+}
+
 export const EmptyState = Object.assign(Root, {
   Root,
   Content,
   Indicator,
   Title,
   Description,
+  Actions,
 });

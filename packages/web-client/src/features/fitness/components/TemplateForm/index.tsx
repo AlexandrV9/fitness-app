@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { templatesService } from "~/shared/api/fitnessService";
 import {
@@ -16,16 +16,19 @@ import {
 } from "~/shared/ui";
 import { MinusButton, PlusButton } from "~/shared/ui/сontrols";
 
-import { exercisesQueryOptions, TEMPLATE_DETAILS_QUERY_KEY, TEMPLATES_QUERY_KEY } from "../queries";
+import {
+  exercisesQueryOptions,
+  TEMPLATE_DETAILS_QUERY_KEY,
+  TEMPLATES_QUERY_KEY,
+} from "../../queries";
+import {
+  createInitialTemplateDraft,
+  useTemplateDraftStore,
+  type SelectedExercise,
+  type TemplateDraftStep as Step,
+} from "../../stores/templateDraftStore";
 
-import type {
-  TemplateDetail,
-  TemplateExerciseInput,
-  TemplateInput,
-} from "~/shared/api/fitnessTypes";
-
-type SelectedExercise = TemplateExerciseInput & { name: string };
-type Step = 1 | 2 | 3;
+import type { TemplateDetail, TemplateInput } from "~/shared/api/fitnessTypes";
 
 const MAX_EXERCISES = 100;
 
@@ -33,30 +36,42 @@ export function TemplateForm({ template }: { template?: TemplateDetail }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const [step, setStep] = useState<Step>(1);
-  const [name, setName] = useState(template?.name ?? "");
-  const [selected, setSelected] = useState<SelectedExercise[]>(() =>
-    template
-      ? [...template.exercises]
-          .sort((a, b) => a.position - b.position)
-          .map((item) => ({ ...item, plannedSets: item.plannedSets ?? 1 }))
-      : [],
-  );
-  const [draftById, setDraftById] = useState<Record<string, SelectedExercise>>(() => {
-    if (!template) return {};
-    return Object.fromEntries(
-      [...template.exercises]
-        .sort((a, b) => a.position - b.position)
-        .map((item) => [
-          item.exerciseId,
-          {
-            exerciseId: item.exerciseId,
-            name: item.name,
-            plannedSets: item.plannedSets ?? 1,
-          } satisfies SelectedExercise,
-        ]),
-    );
-  });
+  const draftKey = template?.id ?? "new";
+  const initialDraft = useMemo(() => createInitialTemplateDraft(template), [template]);
+
+  const draft = useTemplateDraftStore((state) => state.drafts[draftKey]) ?? initialDraft;
+  const setActiveDraftKey = useTemplateDraftStore((state) => state.setActiveDraftKey);
+  const updateDraft = useTemplateDraftStore((state) => state.updateDraft);
+  const resetDraft = useTemplateDraftStore((state) => state.resetDraft);
+
+  useEffect(() => {
+    setActiveDraftKey(draftKey);
+  }, [draftKey, setActiveDraftKey]);
+
+  const { step, name, selected, draftById } = draft;
+
+  const setStep = (nextStep: Step) =>
+    updateDraft(draftKey, initialDraft, (current) => ({ ...current, step: nextStep }));
+
+  const setName = (nextName: string) =>
+    updateDraft(draftKey, initialDraft, (current) => ({ ...current, name: nextName }));
+
+  const setSelected = (
+    updater: SelectedExercise[] | ((prev: SelectedExercise[]) => SelectedExercise[]),
+  ) =>
+    updateDraft(draftKey, initialDraft, (current) => ({
+      ...current,
+      selected: typeof updater === "function" ? updater(current.selected) : updater,
+    }));
+
+  const setDraftById = (
+    updater: (prev: Record<string, SelectedExercise>) => Record<string, SelectedExercise>,
+  ) =>
+    updateDraft(draftKey, initialDraft, (current) => ({
+      ...current,
+      draftById: updater(current.draftById),
+    }));
+
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
 
@@ -66,6 +81,7 @@ export function TemplateForm({ template }: { template?: TemplateDetail }) {
     mutationFn: (input: TemplateInput) =>
       template ? templatesService.update(template.id, input) : templatesService.create(input),
     onSuccess: async () => {
+      resetDraft(draftKey);
       await queryClient.invalidateQueries({ queryKey: [TEMPLATES_QUERY_KEY] });
       await queryClient.invalidateQueries({ queryKey: [TEMPLATE_DETAILS_QUERY_KEY] });
       await navigate({ to: "/templates" });
@@ -183,7 +199,7 @@ export function TemplateForm({ template }: { template?: TemplateDetail }) {
               <QueryFeedback {...exercises} onRetry={() => exercises.refetch()} />
               {exercises.data?.data.length === 0 && (
                 <Typography>
-                  {search.trim() ? "Ничего не найдено." : "Банк упражнений пуст."}
+                  {search.trim() ? "Ничего не найдено." : "Список упражнений пуст."}
                 </Typography>
               )}
               {exercises.data?.data.map((exercise) => {
@@ -279,35 +295,35 @@ export function TemplateForm({ template }: { template?: TemplateDetail }) {
             </Card>
           )}
 
-          <Flex justify="space-between">
-            <Link to="/templates">Отмена</Link>
+          <Flex justify="end" align="center" columnGap={8} wrap="wrap" rowGap={8}>
+            {step === 1 ? (
+              <Link to="/templates" onClick={() => resetDraft(draftKey)}>
+                <Button variant="outline">Отмена</Button>
+              </Link>
+            ) : (
+              <Button type="button" variant="outline" onClick={() => setStep((step - 1) as Step)}>
+                Назад
+              </Button>
+            )}
 
-            <Flex justify="end" align="center" columnGap={16} wrap="wrap" rowGap={8}>
-              {step > 1 && (
-                <Button type="button" variant="outline" onClick={() => setStep((step - 1) as Step)}>
-                  Назад
-                </Button>
-              )}
-
-              {step === 3 && (
-                <Button
-                  type="submit"
-                  disabled={save.isPending || selected.length === 0 || !name.trim()}
-                >
-                  {save.isPending ? "Сохранение…" : "Сохранить шаблон"}
-                </Button>
-              )}
-
-              {step < 3 && (
-                <Button
-                  type="button"
-                  disabled={step === 1 ? !canGoToStep2 : !canGoToStep3}
-                  onClick={() => setStep((step + 1) as Step)}
-                >
-                  Далее
-                </Button>
-              )}
-            </Flex>
+            {step < 3 ? (
+              <Button
+                key="next"
+                type="button"
+                disabled={step === 1 ? !canGoToStep2 : !canGoToStep3}
+                onClick={() => setStep((step + 1) as Step)}
+              >
+                Далее
+              </Button>
+            ) : (
+              <Button
+                key="submit"
+                type="submit"
+                disabled={save.isPending || selected.length === 0 || !name.trim()}
+              >
+                {save.isPending ? "Сохранение…" : "Сохранить шаблон"}
+              </Button>
+            )}
           </Flex>
         </Flex>
       </fieldset>

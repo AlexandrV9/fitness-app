@@ -19,13 +19,21 @@ export function ExerciseForm({ exercise }: { exercise?: Exercise }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const form = useForm({ schema, defaultValues: { name: exercise?.name ?? "" } });
+  const {
+    reset,
+    handleSubmit: submitWrapper,
+    control,
+    formState: { isDirty },
+  } = useForm({
+    schema,
+    defaultValues: { name: exercise?.name ?? "" },
+  });
 
   const save = useMutation({
     mutationFn: ({ name }: z.infer<typeof schema>) =>
       exercise ? exercisesService.update(exercise.id, name) : exercisesService.create(name),
     onSuccess: async (_, input) => {
-      form.reset(input);
+      reset(input);
       await queryClient.invalidateQueries({ queryKey: [EXERCISE_QUERY_KEY] });
       await queryClient.invalidateQueries({ queryKey: [EXERCISES_DETAILS_QUERY_KEY] });
       await navigate({ to: "/exercises" });
@@ -33,11 +41,11 @@ export function ExerciseForm({ exercise }: { exercise?: Exercise }) {
   });
 
   return (
-    <form onSubmit={form.handleSubmit((values) => save.mutate(values))}>
+    <form onSubmit={submitWrapper((values) => save.mutate(values))}>
       <Card>
         <TextInputField
           name="name"
-          control={form.control}
+          control={control}
           label="Название упражнения"
           maxLength={100}
           disabled={save.isPending}
@@ -50,11 +58,13 @@ export function ExerciseForm({ exercise }: { exercise?: Exercise }) {
             : "вес, повторения"}
           .
         </Typography>
-        <Flex align="center" columnGap={16}>
-          <Button type="submit" disabled={save.isPending}>
+        <Flex align="center" justify="flex-end" columnGap={16}>
+          <Link to="/exercises">
+            <Button variant="outline">Отмена</Button>
+          </Link>
+          <Button type="submit" disabled={save.isPending || !isDirty}>
             {save.isPending ? "Сохранение…" : "Сохранить"}
           </Button>
-          <Link to="/exercises">Отмена</Link>
         </Flex>
       </Card>
     </form>

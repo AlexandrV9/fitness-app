@@ -8,6 +8,5 @@ export const Route = createFileRoute("/(private)/_private/exercises/$exerciseId"
 
 function RoutePage() {
   const { exerciseId } = Route.useParams();
-
   return <ExerciseEditorPage key={exerciseId} id={exerciseId} />;
 }

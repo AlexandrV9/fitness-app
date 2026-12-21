@@ -9,6 +9,7 @@ import { hideBootLoader } from "./hideBootLoader";
 
 const router = createRouter({
   routeTree,
+  scrollRestoration: true,
   defaultPreload: "intent",
   defaultPendingMs: 0,
   defaultPendingMinMs: 200,

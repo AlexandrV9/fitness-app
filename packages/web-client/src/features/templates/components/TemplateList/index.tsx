@@ -1,5 +1,5 @@
-import { useDialog } from "@ark-ui/react/dialog";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 import {
@@ -11,18 +11,12 @@ import { templatesService } from "~/shared/api/fitnessService";
 import { Button, Card, EmptyState, Flex, Pagination } from "~/shared/ui";
 import { PencilIcon, TrashIcon, VersionIcon } from "~/shared/ui/icons";
 
-import { EditTemplateDialog } from "../EditTemplateDialog";
-
 import type { WorkoutTemplate } from "~/shared/api/fitnessTypes";
 
 export const TemplateList = () => {
   const queryClient = useQueryClient();
 
   const [page, setPage] = useState(0);
-
-  const editTemplateDialog = useDialog();
-
-  const [editedTemplate, setEditedTemplate] = useState<WorkoutTemplate | null>(null);
 
   const {
     data: responseData,
@@ -42,11 +36,6 @@ export const TemplateList = () => {
       await queryClient.invalidateQueries({ queryKey: [TEMPLATE_DETAILS_QUERY_KEY] });
     },
   });
-
-  const handleEditTemplate = (template: WorkoutTemplate) => {
-    setEditedTemplate(template);
-    editTemplateDialog.setOpen(true);
-  };
 
   const handleDeleteTemplate = (template: WorkoutTemplate) => {
     if (window.confirm("Удалить шаблон «" + template.name + "»?")) {
@@ -99,9 +88,11 @@ export const TemplateList = () => {
             <Card.Header>
               <Card.Title>{template.name}</Card.Title>
               <Flex columnGap={8}>
-                <Button size="m" variant="outline" onClick={() => handleEditTemplate(template)}>
-                  <PencilIcon />
-                </Button>
+                <Link to="/templates/$templateId" params={{ templateId: template.id }}>
+                  <Button size="m" variant="outline">
+                    <PencilIcon />
+                  </Button>
+                </Link>
                 <Button
                   size="m"
                   variant="outline"
@@ -117,7 +108,6 @@ export const TemplateList = () => {
         ))}
       </Flex>
       {templates && <Pagination pagination={pagination} onChange={setPage} disabled={isFetching} />}
-      <EditTemplateDialog dialog={editTemplateDialog} />
     </>
   );
 };

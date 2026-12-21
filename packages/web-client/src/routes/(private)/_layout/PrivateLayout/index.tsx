@@ -1,4 +1,5 @@
-import { Outlet } from "@tanstack/react-router";
+import { Outlet, useElementScrollRestoration } from "@tanstack/react-router";
+import { useId } from "react";
 
 import { useAuthStore } from "~/features/auth";
 import { ScrollArea, Typography } from "~/shared/ui";
@@ -7,9 +8,12 @@ import { Header, NavBar, useHeaderLeftContent, useHeaderRightContent } from "~/w
 import styles from "./PrivateLayout.module.css";
 
 export function PrivateLayout() {
+  const containerId = useId();
+
   const status = useAuthStore((state) => state.status);
   const login = useAuthStore((state) => state.user?.login);
 
+  useElementScrollRestoration({ id: containerId });
   useHeaderLeftContent(<Typography>{login}</Typography>);
   useHeaderRightContent(null);
 
@@ -21,7 +25,7 @@ export function PrivateLayout() {
     <div className={styles.root}>
       <div className={styles.topSafeArea} />
       <Header />
-      <ScrollArea as="main" className={styles.main}>
+      <ScrollArea as="main" className={styles.main} data-scroll-restoration-id={containerId}>
         <Outlet />
       </ScrollArea>
       <NavBar />

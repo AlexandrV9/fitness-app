@@ -4,14 +4,15 @@ import { Flex } from "../Flex";
 import { Typography } from "../Typography";
 import styles from "./Card.module.css";
 
-import type { CSSProperties, JSX, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, JSX, ReactNode, Ref } from "react";
 
 export const CardVariant = {
   outline: "outline",
   primary: "primary",
 } as const;
 
-export type CardProps = {
+export type CardProps = HTMLAttributes<HTMLOrSVGElement> & {
+  ref?: Ref<HTMLElement>;
   as?: keyof JSX.IntrinsicElements;
   variant?: keyof typeof CardVariant;
   children: ReactNode;
@@ -27,6 +28,7 @@ export function Card({
   className,
   withGap = true,
   withPadding = true,
+  ...props
 }: CardProps) {
   return (
     <Flex
@@ -40,6 +42,7 @@ export function Card({
         withGap && styles.withGap,
         className,
       )}
+      {...props}
     >
       {children}
     </Flex>

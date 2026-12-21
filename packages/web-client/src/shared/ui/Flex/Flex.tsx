@@ -1,9 +1,10 @@
 import cx from "clsx";
-import type { HTMLAttributes, JSX, ReactNode, CSSProperties } from "react";
+import type { HTMLAttributes, JSX, ReactNode, CSSProperties, Ref } from "react";
 
 import styles from './Flex.module.css';
 
 export type FlexProps = HTMLAttributes<HTMLOrSVGElement> & {
+  ref?: Ref<HTMLElement>;
   className?: string;
   as?: keyof JSX.IntrinsicElements;
   children: ReactNode;

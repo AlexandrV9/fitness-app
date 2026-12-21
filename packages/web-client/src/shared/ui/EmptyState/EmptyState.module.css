@@ -26,3 +26,12 @@
 .description {
   color: var(--base_palette-text-secondary);
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
