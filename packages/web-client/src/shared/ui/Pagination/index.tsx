@@ -18,7 +18,6 @@ export function Pagination({
   return (
     <Flex
       as="nav"
-      aria-label="Страницы списка"
       align="center"
       wrap="wrap"
       columnGap={12}

@@ -5,7 +5,7 @@ export type MinusButtonProps = Omit<IconButtonProps, "children">;
 
 export const MinusButton = ({
   variant = "outline",
-  size = "m",
+  size = "l",
   type = "button",
   ...props
 }: MinusButtonProps) => {

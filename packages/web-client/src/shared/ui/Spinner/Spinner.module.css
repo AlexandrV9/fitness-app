@@ -1,0 +1,14 @@
+.spinner {
+  width: var(--spinner-size, 40px);
+  height: var(--spinner-size, 40px);
+  border: var(--spinner-border-width, 3px) solid var(--base_palette-grey_2, #d0d0d0);
+  border-top-color: var(--base_palette-text-default, #111111);
+  border-radius: 50%;
+  animation: rotate 0.7s linear infinite;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

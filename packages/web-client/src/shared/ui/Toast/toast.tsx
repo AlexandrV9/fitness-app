@@ -46,7 +46,6 @@ function ToastCloseButton({ closeToast }: CloseButtonProps) {
     <IconButton
       size="s"
       variant="empty"
-      aria-label="Закрыть уведомление"
       className={styles.closeButton}
       onPointerDown={(event) => event.preventDefault()}
       onClick={(event) => {

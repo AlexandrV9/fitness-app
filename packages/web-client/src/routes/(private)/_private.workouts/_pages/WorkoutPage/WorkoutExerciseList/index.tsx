@@ -50,7 +50,6 @@ export function WorkoutExerciseList({
                   variant="outline"
                   color="alert"
                   disabled={disabled}
-                  aria-label={"Удалить упражнение " + exercise.name}
                   onClick={() => onRemoveExercise(exercise.id)}
                 >
                   <TrashIcon />

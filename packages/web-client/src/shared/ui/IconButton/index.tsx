@@ -20,13 +20,13 @@ export const IconButton = ({
   withBadge,
   badgeColor = 'red',
   children,
-  ...otherProps
+  ...props
 }: IconButtonProps) => {
   return (
     <Button
       className={cx(styles.button, styles[`size_${size}`], className)}
       size={size}
-      {...otherProps}
+      {...props}
     >
       {children}
       {withBadge && (

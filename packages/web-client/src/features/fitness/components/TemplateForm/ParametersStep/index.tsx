@@ -44,12 +44,10 @@ export function ParametersStep({ selected, onPlannedSetsChange, onMove }: Parame
               />
             </div>
             <MinusButton
-              aria-label="Уменьшить количество подходов"
               disabled={(exercise.plannedSets ?? 1) <= 1}
               onClick={() => stepPlannedSets(index, -1)}
             />
             <PlusButton
-              aria-label="Увеличить количество подходов"
               disabled={(exercise.plannedSets ?? 1) >= MAX_PLANNED_SETS}
               onClick={() => stepPlannedSets(index, 1)}
             />

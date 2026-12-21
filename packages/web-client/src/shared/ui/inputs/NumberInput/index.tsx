@@ -75,7 +75,6 @@ export function NumberInput({
       <div className={styles.controls}>
         <MinusButton
           className={styles.stepButton}
-          aria-label={"Уменьшить " + label}
           disabled={disabled || raw === "" || current <= lower}
           onClick={() => change(-1)}
         />
@@ -98,7 +97,6 @@ export function NumberInput({
         />
         <PlusButton
           className={styles.stepButton}
-          aria-label={"Увеличить " + label}
           disabled={disabled || (raw !== "" && current >= upper)}
           onClick={() => change(1)}
         />

@@ -13,7 +13,7 @@ import {
 import { useForm } from "~/features/form";
 import { workoutsService } from "~/shared/api/fitnessService";
 import { getErrorMessage } from "~/shared/api/getErrorMessage";
-import { Button, Card, Flex, PageContent, Typography } from "~/shared/ui";
+import { Button, Card, Flex, PageContent, Skeleton, Typography } from "~/shared/ui";
 import { toast } from "~/shared/ui/Toast";
 
 import { TemplateSelectField } from "./TemplateSelectField";
@@ -41,12 +41,9 @@ export function HomePage() {
 
   const templateId = watch("templateId");
 
-  const {
-    data: activeWorkout,
-    error: errorGetActiveWorkout,
-    refetch: refetchActiveWorkout,
-    isPending: isPendingGetActiveWorkout,
-  } = useQuery(activeWorkoutQueryOptions());
+  const { data: activeWorkout, isPending: isPendingGetActiveWorkout } = useQuery(
+    activeWorkoutQueryOptions(),
+  );
 
   const { mutate: startWorkout, isPending: isPendingStartWorkout } = useMutation({
     mutationFn: workoutsService.start,
@@ -62,6 +59,28 @@ export function HomePage() {
       toast.error(getErrorMessage(error));
     },
   });
+
+  if (isPendingGetActiveWorkout) {
+    return (
+      <PageContent>
+        <PageContent.Header>{"Привет, " + (login ?? "")}</PageContent.Header>
+        <PageContent.Body>
+          <Card>
+            <Card.Header>
+              <Skeleton height={24} width={230} />
+            </Card.Header>
+            <Flex direction="column" rowGap={12}>
+              <Flex direction="column" rowGap={6}>
+                <Skeleton height={16} width={100} borderRadius={12} />
+                <Skeleton height={16} width={150} borderRadius={12} />
+              </Flex>
+              <Skeleton height={30} width={180} borderRadius={960} />
+            </Flex>
+          </Card>
+        </PageContent.Body>
+      </PageContent>
+    );
+  }
 
   if (activeWorkout) {
     return (
@@ -87,11 +106,6 @@ export function HomePage() {
     <PageContent>
       <PageContent.Header>{"Привет, " + (login ?? "")}</PageContent.Header>
       <PageContent.Body>
-        {/* <QueryFeedback
-          isPending={isPendingGetActiveWorkout}
-          error={errorGetActiveWorkout}
-          onRetry={() => refetchActiveWorkout()}
-        /> */}
         <Card>
           <Card.Header>
             <Card.Title>Начать тренировку</Card.Title>
