@@ -10,7 +10,7 @@ import {
 } from "~/features/fitness/queries";
 import { workoutsService } from "~/shared/api/fitnessService";
 import { queryClient } from "~/shared/config";
-import { Button, PageContent, Typography } from "~/shared/ui";
+import { Button, PageContent } from "~/shared/ui";
 import { toast } from "~/shared/ui/Toast";
 
 import { WorkoutExerciseList } from "./WorkoutExerciseList";
@@ -23,8 +23,7 @@ export type WorkoutPageProps = {
 
 function hasUnfilledSets(exercises: WorkoutExercise[]) {
   return exercises.some(
-    (exercise) =>
-      !exercise.isSkipped && exercise.sets.some((set) => set.status === "pending"),
+    (exercise) => !exercise.isSkipped && exercise.sets.some((set) => set.status === "pending"),
   );
 }
 
@@ -89,10 +88,16 @@ export function WorkoutPage({ workoutId }: WorkoutPageProps) {
     <PageContent>
       <PageContent.Header>{workout.templateName}</PageContent.Header>
       <PageContent.Body>
-        <Typography>Начата {formatDate(workout.startedAt)}</Typography>
-        {workout.finishedAt && (
-          <Typography as="output">Завершена {formatDate(workout.finishedAt)}</Typography>
-        )}
+        <table>
+          <tr>
+            <td>Начата</td>
+            <td>{formatDate(workout.startedAt)}</td>
+          </tr>
+          <tr>
+            <td>Завершена</td>
+            <td>{workout.finishedAt ? formatDate(workout.finishedAt) : "-"}</td>
+          </tr>
+        </table>
         <WorkoutExerciseList
           workoutId={workoutId}
           exercises={exercises}

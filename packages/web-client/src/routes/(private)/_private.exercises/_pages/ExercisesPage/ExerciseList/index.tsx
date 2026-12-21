@@ -109,7 +109,7 @@ export function ExerciseList() {
       );
     }
 
-    if (!isError && exercises.length === 0) {
+    if (exercises.length === 0) {
       return (
         <EmptyState.Root>
           <EmptyState.Content>

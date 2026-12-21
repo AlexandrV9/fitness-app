@@ -1,7 +1,7 @@
 import cx from "clsx";
 
 import { Flex } from "../Flex";
-import { Typography } from "../Typography";
+import { Typography, type TypographyVariant } from "../Typography";
 import styles from "./Card.module.css";
 
 import type { CSSProperties, HTMLAttributes, JSX, ReactNode, Ref } from "react";
@@ -49,10 +49,10 @@ export function Card({
   );
 }
 
-export type CardTitleProps = { children: ReactNode };
+export type CardTitleProps = { children: ReactNode; variant?: TypographyVariant };
 
-const Title = ({ children }: CardTitleProps) => {
-  return <Typography variant="h_2">{children}</Typography>;
+const Title = ({ children, variant = "h_2" }: CardTitleProps) => {
+  return <Typography variant={variant}>{children}</Typography>;
 };
 
 export type CardHeaderProps = {

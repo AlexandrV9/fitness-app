@@ -13,7 +13,7 @@ import {
 import { useForm } from "~/features/form";
 import { workoutsService } from "~/shared/api/fitnessService";
 import { getErrorMessage } from "~/shared/api/getErrorMessage";
-import { Button, Card, Flex, PageContent, QueryFeedback, Typography } from "~/shared/ui";
+import { Button, Card, Flex, PageContent, Typography } from "~/shared/ui";
 import { toast } from "~/shared/ui/Toast";
 
 import { TemplateSelectField } from "./TemplateSelectField";
@@ -50,11 +50,12 @@ export function HomePage() {
 
   const { mutate: startWorkout, isPending: isPendingStartWorkout } = useMutation({
     mutationFn: workoutsService.start,
-    onSuccess: async (workout) => {
+    onSuccess: (workout) => {
+      queryClient.setQueryData([WORKOUT_DETAILS_QUERY_KEY, workout.id], workout);
+      navigate({ to: "/workouts/$workoutId", params: { workoutId: workout.id } });
       for (const queryKey of WORKOUT_QUERY_KEYS) {
-        await queryClient.invalidateQueries({ queryKey: [queryKey] });
+        queryClient.invalidateQueries({ queryKey: [queryKey] });
       }
-      await navigate({ to: "/workouts/$workoutId", params: { workoutId: workout.id } });
     },
     onError: async (error) => {
       queryClient.invalidateQueries({ queryKey: [ACTIVE_WORKOUT_QUERY_KEY] });
@@ -86,11 +87,11 @@ export function HomePage() {
     <PageContent>
       <PageContent.Header>{"Привет, " + (login ?? "")}</PageContent.Header>
       <PageContent.Body>
-        <QueryFeedback
+        {/* <QueryFeedback
           isPending={isPendingGetActiveWorkout}
           error={errorGetActiveWorkout}
           onRetry={() => refetchActiveWorkout()}
-        />
+        /> */}
         <Card>
           <Card.Header>
             <Card.Title>Начать тренировку</Card.Title>
@@ -103,6 +104,7 @@ export function HomePage() {
                 disabled={isPendingStartWorkout}
               />
               <Button
+                type="button"
                 disabled={!templateId || isPendingStartWorkout}
                 onClick={() => startWorkout(templateId)}
               >

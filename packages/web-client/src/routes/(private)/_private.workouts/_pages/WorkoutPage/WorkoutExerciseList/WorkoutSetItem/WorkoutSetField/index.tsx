@@ -1,19 +1,19 @@
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ChangeEvent } from "react";
 
 import { parameterLabel } from "~/features/fitness/parameters";
+import { useLongPress } from "~/shared/hooks";
 import { Flex, TextInput, Typography } from "~/shared/ui";
 import { MinusButton, PlusButton } from "~/shared/ui/сontrols";
 
 import styles from "./WorkoutSetField.module.css";
 
-import type { MouseEvent, PointerEvent } from "react";
 import type { ParameterField } from "~/shared/api/fitnessTypes";
 
-type Props = {
+type WorkoutSetFieldProps = {
   field: ParameterField;
   value: string;
   error?: string;
-  disabled: boolean;
+  readOnly: boolean;
   onChange: (value: string) => void;
 };
 
@@ -22,16 +22,28 @@ function normalizeStep(value: number, amount: number) {
   return Number((Math.round(value / amount) * amount).toFixed(precision));
 }
 
-export function WorkoutSetField({ field, value, error, disabled, onChange }: Props) {
-  const id = useId();
+export function WorkoutSetField({ field, value, error, readOnly, onChange }: WorkoutSetFieldProps) {
+  const fieldId = useId();
+
   const [rejected, setRejected] = useState(false);
+
   const valueRef = useRef(value);
   valueRef.current = value;
+
+  const isInteger = field.type === "integer";
+  const isNumber = field.type === "number";
+  const amount = isInteger ? 1 : 0.5;
+  const inputMode = isInteger ? "numeric" : "decimal";
+
   const label = parameterLabel(field);
   const min = field.min ?? 0;
   const max = field.max ?? 999;
 
-  function step(direction: number, amount: number) {
+  const numeric = value === "" ? 0 : Number(value);
+  const minusDisabled = readOnly || value === "" || numeric <= min;
+  const plusDisabled = readOnly || (value !== "" && numeric >= max);
+
+  function step(direction: number) {
     const raw = valueRef.current;
     const current = raw === "" ? 0 : Number(raw);
     const base = Number.isFinite(current) ? current : 0;
@@ -42,109 +54,73 @@ export function WorkoutSetField({ field, value, error, disabled, onChange }: Pro
     onChange(asString);
   }
 
-  function handlePointerStep(
-    event: PointerEvent<HTMLButtonElement | HTMLAnchorElement>,
-    direction: number,
-    amount: number,
-    isDisabled: boolean,
-  ) {
-    if (isDisabled || event.button !== 0) return;
-    event.preventDefault();
-    step(direction, amount);
-  }
+  const minusButtonProps = useLongPress({
+    onPress: () => step(-1),
+    disabled: minusDisabled,
+  });
 
-  function handleKeyboardStep(
-    event: MouseEvent<HTMLButtonElement | HTMLAnchorElement>,
-    direction: number,
-    amount: number,
-    isDisabled: boolean,
-  ) {
-    // Mouse/touch already handled in pointerdown; detail === 0 for keyboard activation.
-    if (isDisabled || event.detail !== 0) return;
-    step(direction, amount);
-  }
+  const plusButtonProps = useLongPress({
+    onPress: () => step(1),
+    disabled: plusDisabled,
+  });
 
-  function renderNumeric(amount: number, inputMode: "numeric" | "decimal") {
-    const raw = valueRef.current;
-    const numeric = raw === "" ? 0 : Number(raw);
-    const minusDisabled = disabled || raw === "" || numeric <= min;
-    const plusDisabled = disabled || (raw !== "" && numeric >= max);
+  const handleChangeInput = (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.target;
+    if (input.validity.badInput || (input.value !== "" && Number(input.value) > max)) {
+      input.value = valueRef.current;
+      setRejected(true);
+      return;
+    }
+    setRejected(false);
+    valueRef.current = input.value;
+    onChange(input.value);
+  };
 
-    return (
-      <div className={styles.field}>
-        <Typography
-          as="label"
-          htmlFor={id}
-          variant="h_5"
-          className={styles.label}
-          hasTextOverflow
-          title={label}
-        >
-          {label}
-        </Typography>
-        <Flex columnGap={12} className={styles.controls}>
-          <TextInput
-            id={id}
-            type="number"
-            size="l"
-            value={value}
-            className={styles.inputWrapper}
-            error={Boolean(error) || rejected}
-            disabled={disabled}
-            placeholder="—"
-            autoComplete="off"
-            min={min}
-            max={max}
-            step={amount}
-            inputMode={inputMode}
-            onChange={(event) => {
-              const input = event.target;
-              if (
-                input.validity.badInput ||
-                (input.value !== "" && Number(input.value) > max)
-              ) {
-                input.value = valueRef.current;
-                setRejected(true);
-                return;
-              }
-              setRejected(false);
-              valueRef.current = input.value;
-              onChange(input.value);
-            }}
-            onBlur={() => setRejected(false)}
-          />
-          <Flex align="center" columnGap={12}>
-            <MinusButton
-              className={styles.stepButton}
-              size="l"
-              disabled={minusDisabled}
-              onPointerDown={(event) => handlePointerStep(event, -1, amount, minusDisabled)}
-              onClick={(event) => handleKeyboardStep(event, -1, amount, minusDisabled)}
-            />
-            <PlusButton
-              className={styles.stepButton}
-              size="l"
-              disabled={plusDisabled}
-              onPointerDown={(event) => handlePointerStep(event, 1, amount, plusDisabled)}
-              onClick={(event) => handleKeyboardStep(event, 1, amount, plusDisabled)}
-            />
-          </Flex>
-        </Flex>
-      </div>
-    );
-  }
+  const handleBlurInput = () => setRejected(false);
 
-  if (field.type === "boolean" || field.type === "string" || field.type === "text") {
+  if (!isInteger && !isNumber) {
     return null;
   }
 
-  if (field.type === "integer") {
-    return renderNumeric(1, "numeric");
-  }
-
-  if (field.type === "number") {
-    return renderNumeric(0.5, "decimal");
-  }
-
-  return null;
+  return (
+    <div className={styles.field}>
+      <Typography
+        as="label"
+        htmlFor={fieldId}
+        variant="h_5"
+        className={styles.label}
+        hasTextOverflow
+        title={label}
+      >
+        {label}
+      </Typography>
+      <Flex columnGap={12} className={styles.controls}>
+        <TextInput
+          id={fieldId}
+          type="number"
+          size="l"
+          value={value}
+          className={styles.inputWrapper}
+          error={Boolean(error) || rejected}
+          readOnly={readOnly}
+          placeholder="—"
+          autoComplete="off"
+          min={min}
+          max={max}
+          step={amount}
+          inputMode={inputMode}
+          onChange={handleChangeInput}
+          onBlur={handleBlurInput}
+        />
+        <Flex align="center" columnGap={12}>
+          <MinusButton
+            className={styles.stepButton}
+            disabled={minusDisabled}
+            {...minusButtonProps}
+          />
+          <PlusButton className={styles.stepButton} disabled={plusDisabled} {...plusButtonProps} />
+        </Flex>
+      </Flex>
+    </div>
+  );
 }

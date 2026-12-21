@@ -10,7 +10,6 @@ export type TemplateDraft = {
   step: TemplateDraftStep;
   name: string;
   selected: SelectedExercise[];
-  draftById: Record<string, SelectedExercise>;
 };
 
 export function createInitialTemplateDraft(template?: TemplateDetail): TemplateDraft {
@@ -19,22 +18,19 @@ export function createInitialTemplateDraft(template?: TemplateDetail): TemplateD
       step: 1,
       name: "",
       selected: [],
-      draftById: {},
     };
   }
-
-  const sorted = [...template.exercises].sort((a, b) => a.position - b.position);
-  const selected: SelectedExercise[] = sorted.map((item) => ({
-    exerciseId: item.exerciseId,
-    name: item.name,
-    plannedSets: item.plannedSets ?? 1,
-  }));
 
   return {
     step: 1,
     name: template.name,
-    selected,
-    draftById: Object.fromEntries(selected.map((item) => [item.exerciseId, item])),
+    selected: [...template.exercises]
+      .sort((a, b) => a.position - b.position)
+      .map((item) => ({
+        exerciseId: item.exerciseId,
+        name: item.name,
+        plannedSets: item.plannedSets ?? 1,
+      })),
   };
 }
 

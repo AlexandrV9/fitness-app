@@ -80,7 +80,7 @@ export function WorkoutSetItem({
 
   const fieldsLocked = finished && !editing;
   const busy = disabled || isRemoving || save.isPending;
-  const fieldsDisabled = busy || fieldsLocked;
+  const fieldsReadOnly = busy || fieldsLocked;
 
   function startEdit() {
     baseline.current = draft;
@@ -117,92 +117,96 @@ export function WorkoutSetItem({
     });
   }
 
+  const canSave = !busy && dirty && Object.keys(parsed.errors).length === 0;
+
+  const handleRemove = () => {
+    setIsRemoving(true);
+    onRemoveSet(set.id).finally(() => setIsRemoving(false));
+  };
+
+  const fields = (
+    <Flex direction="column" rowGap={8} justify="start" align="normal" isFullWidth>
+      {schema.map((field) => (
+        <WorkoutSetField
+          key={field.key}
+          field={field}
+          value={draft[field.key] ?? ""}
+          error={fieldErrors[field.key]}
+          readOnly={fieldsReadOnly}
+          onChange={(value) => {
+            version.current += 1;
+            setDraft((previous) => ({ ...previous, [field.key]: value }));
+            setDirty(true);
+          }}
+        />
+      ))}
+    </Flex>
+  );
+
+  if (finished) {
+    return (
+      <Flex direction="column" isFullWidth rowGap={16}>
+        <Flex justify="space-between" isFullWidth>
+          <Typography variant="h_2">Подход {set.setNumber}</Typography>
+          <Flex align="center" columnGap={12}>
+            {editing ? (
+              <>
+                <IconButton variant="outline" color="alert" disabled={busy} onClick={cancelEdit}>
+                  <CloseIcon />
+                </IconButton>
+                <IconButton
+                  variant="default"
+                  color="primary"
+                  disabled={!canSave}
+                  onClick={saveDraft}
+                >
+                  <CheckIcon />
+                </IconButton>
+              </>
+            ) : (
+              <>
+                <IconButton
+                  size="l"
+                  variant="outline"
+                  color="alert"
+                  disabled={busy}
+                  aria-label={"Удалить подход " + set.setNumber}
+                  onClick={handleRemove}
+                >
+                  <TrashIcon />
+                </IconButton>
+                <IconButton variant="outline" color="primary" disabled={busy} onClick={startEdit}>
+                  <PencilIcon />
+                </IconButton>
+              </>
+            )}
+          </Flex>
+        </Flex>
+        {fields}
+      </Flex>
+    );
+  }
+
   return (
     <Flex direction="column" isFullWidth rowGap={16}>
       <Flex justify="space-between" isFullWidth>
         <Typography variant="h_2">Подход {set.setNumber}</Typography>
         <Flex align="center" columnGap={12}>
-          {finished && editing ? (
-            <>
-              <IconButton
-                size="m"
-                variant="outline"
-                color="alert"
-                disabled={busy}
-                aria-label={"Отменить изменения подхода " + set.setNumber}
-                onClick={cancelEdit}
-              >
-                <CloseIcon />
-              </IconButton>
-              <IconButton
-                size="m"
-                variant="default"
-                color="primary"
-                disabled={busy || !dirty || Object.keys(parsed.errors).length > 0}
-                aria-label={"Сохранить подход " + set.setNumber}
-                onClick={saveDraft}
-              >
-                <CheckIcon />
-              </IconButton>
-            </>
-          ) : (
-            <>
-              <IconButton
-                size="l"
-                variant="outline"
-                color="alert"
-                disabled={busy}
-                aria-label={"Удалить подход " + set.setNumber}
-                onClick={() => {
-                  setIsRemoving(true);
-                  onRemoveSet(set.id).finally(() => setIsRemoving(false));
-                }}
-              >
-                <TrashIcon />
-              </IconButton>
-              {finished ? (
-                <IconButton
-                  size="l"
-                  variant="outline"
-                  color="primary"
-                  disabled={busy}
-                  aria-label={"Редактировать подход " + set.setNumber}
-                  onClick={startEdit}
-                >
-                  <PencilIcon />
-                </IconButton>
-              ) : (
-                <IconButton
-                  size="l"
-                  variant="default"
-                  color="primary"
-                  disabled={busy || !dirty || Object.keys(parsed.errors).length > 0}
-                  aria-label={"Сохранить подход " + set.setNumber}
-                  onClick={saveDraft}
-                >
-                  <CheckIcon />
-                </IconButton>
-              )}
-            </>
-          )}
+          <IconButton
+            size="l"
+            variant="outline"
+            color="alert"
+            disabled={busy}
+            onClick={handleRemove}
+          >
+            <TrashIcon />
+          </IconButton>
+          <IconButton variant="default" color="primary" disabled={!canSave} onClick={saveDraft}>
+            <CheckIcon />
+          </IconButton>
         </Flex>
       </Flex>
-      <Flex direction="column" rowGap={8} justify="start" align="normal" isFullWidth>
-        {schema.map((field) => (
-          <WorkoutSetField
-            key={field.key}
-            field={field}
-            value={draft[field.key] ?? ""}
-            error={fieldErrors[field.key]}
-            disabled={fieldsDisabled}
-            onChange={(value) => {
-              version.current += 1;
-              setDraft((previous) => ({ ...previous, [field.key]: value }));
-              setDirty(true);
-            }}
-          />
-        ))}
-      </Flex>
+      {fields}
     </Flex>
   );
 }

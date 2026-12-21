@@ -1,6 +1,13 @@
 .inputWrapper {
   flex-grow: 1;
   min-width: 0;
+
+  & input[readonly],
+  & input[readonly]:hover {
+    border-color: var(--input-field-border-color-inactive, #c4dcd7);
+    background: var(--input-field-bg-hover, #f3f9f9);
+    color: var(--input-text-color-entered, #262626);
+  }
 }
 
 .field {
@@ -21,4 +28,9 @@
 .stepButton {
   touch-action: manipulation;
   flex-shrink: 0;
+  transition: transform 0.1s ease;
+
+  &:not(:disabled):active {
+    transform: scale(0.92);
+  }
 }

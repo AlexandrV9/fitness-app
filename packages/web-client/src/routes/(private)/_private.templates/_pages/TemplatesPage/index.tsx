@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
-import { TemplateList } from "~/features/templates";
 import { PageContent } from "~/shared/ui";
+
+import { TemplateList } from "./TemplateList";
 
 export function TemplatesPage() {
   return (

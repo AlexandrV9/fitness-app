@@ -1,15 +1,22 @@
 import {
   useController,
   useFormContext,
+  type FieldPath,
   type FieldValues,
   type UseControllerProps,
 } from "react-hook-form";
 
-type UseFieldProps<TFieldValues extends FieldValues> = UseControllerProps<TFieldValues> & {
+type UseFieldProps<
+  TFieldValues extends FieldValues,
+  TName extends FieldPath<TFieldValues>,
+> = UseControllerProps<TFieldValues, TName> & {
   onChange?: (...event: any[]) => void;
 };
 
-export const useField = <TFieldValues extends FieldValues>({
+export const useField = <
+  TFieldValues extends FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
   control,
   name,
   defaultValue,
@@ -17,12 +24,12 @@ export const useField = <TFieldValues extends FieldValues>({
   shouldUnregister,
   disabled,
   onChange: customOnChange,
-}: UseFieldProps<TFieldValues>) => {
+}: UseFieldProps<TFieldValues, TName>) => {
   const context = useFormContext<TFieldValues>();
   const {
     field: { value, onChange: fieldOnChange, ...field },
     fieldState,
-  } = useController<TFieldValues>({
+  } = useController<TFieldValues, TName>({
     name,
     control: control ?? context?.control,
     defaultValue,
