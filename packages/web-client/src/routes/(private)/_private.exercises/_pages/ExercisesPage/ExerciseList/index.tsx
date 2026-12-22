@@ -144,7 +144,6 @@ export function ExerciseList() {
           >
             {virtualItems.map((item) => {
               const exercise = exercises[item.index];
-
               if (!exercise) return null;
 
               return (

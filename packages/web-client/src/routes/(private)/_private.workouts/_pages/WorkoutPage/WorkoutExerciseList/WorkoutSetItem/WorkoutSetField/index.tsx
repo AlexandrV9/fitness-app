@@ -94,7 +94,7 @@ export function WorkoutSetField({ field, value, error, readOnly, onChange }: Wor
       >
         {label}
       </Typography>
-      <Flex columnGap={12} className={styles.controls}>
+      <Flex columnGap={12}>
         <TextInput
           id={fieldId}
           type="number"

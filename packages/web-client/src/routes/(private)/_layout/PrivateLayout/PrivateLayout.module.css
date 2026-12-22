@@ -7,4 +7,17 @@
 .main {
   flex: 1 1 auto;
   padding: var(--number-main-0_75);
+  padding-bottom: calc(var(--number-main-0_75) + var(--app-keyboard-height, 0px));
+  transition: padding-bottom 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    transition: none;
+  }
+}
+
+/* Open instantly: revealFocusedField needs the extra space in the same frame. */
+:global(html[data-keyboard-open="true"]) .main {
+  transition: none;
 }

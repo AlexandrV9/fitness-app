@@ -66,7 +66,7 @@
   font-family: var(--fonts-font-family-default, 'Inter Tight');
   font-size: var(--fonts-size-xl, 20px);
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--fonts-line-height-xl, 20px); /* 100% */
 }
 

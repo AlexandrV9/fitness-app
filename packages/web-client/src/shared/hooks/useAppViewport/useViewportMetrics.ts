@@ -15,14 +15,22 @@ function isKeyboardOpen(fullHeight: number, viewportHeight: number, wasOpen: boo
   return shrink > threshold;
 }
 
-function applyViewportCss(root: HTMLElement, layoutHeight: number, viewportHeight: number) {
+function applyViewportCss(
+  root: HTMLElement,
+  layoutHeight: number,
+  viewportHeight: number,
+  keyboardOpen: boolean,
+) {
+  const keyboardHeight = keyboardOpen ? Math.max(0, layoutHeight - viewportHeight) : 0;
   root.style.setProperty("--app-layout-height", `${layoutHeight}px`);
   root.style.setProperty("--app-viewport-height", `${viewportHeight}px`);
+  root.style.setProperty("--app-keyboard-height", `${keyboardHeight}px`);
 }
 
 function clearViewportCss(root: HTMLElement) {
   root.style.removeProperty("--app-layout-height");
   root.style.removeProperty("--app-viewport-height");
+  root.style.removeProperty("--app-keyboard-height");
   delete root.dataset.keyboardOpen;
 }
 
@@ -64,8 +72,14 @@ export function useViewportMetrics() {
       keyboardOpen =
         isKeyboardOpen(layoutHeight, viewportHeight, keyboardOpen) && (editing || keyboardOpen);
 
-      root.dataset.keyboardOpen = String(keyboardOpen);
-      applyViewportCss(root, layoutHeight, viewportHeight);
+      // Collapse as soon as focus leaves so the closing transition runs in one go.
+      const keyboardActive = keyboardOpen && editing;
+      root.dataset.keyboardOpen = String(keyboardActive);
+      applyViewportCss(root, layoutHeight, viewportHeight, keyboardActive);
+
+      if (window.scrollY !== 0 || (viewport && viewport.offsetTop !== 0)) {
+        window.scrollTo(0, 0);
+      }
 
       if (editing) {
         revealFocusedField(activeElement, viewportHeight, keyboardOpen, reduceMotion);
@@ -81,6 +95,7 @@ export function useViewportMetrics() {
 
     reduceMotionQuery.addEventListener("change", onReducedMotionChange);
     viewport?.addEventListener("resize", scheduleUpdate);
+    viewport?.addEventListener("scroll", scheduleUpdate);
     window.addEventListener("resize", scheduleUpdate);
     document.addEventListener("focusin", scheduleUpdate);
     document.addEventListener("focusout", scheduleUpdate);
@@ -89,6 +104,7 @@ export function useViewportMetrics() {
       cancelAnimationFrame(frameId);
       reduceMotionQuery.removeEventListener("change", onReducedMotionChange);
       viewport?.removeEventListener("resize", scheduleUpdate);
+      viewport?.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       document.removeEventListener("focusin", scheduleUpdate);
       document.removeEventListener("focusout", scheduleUpdate);

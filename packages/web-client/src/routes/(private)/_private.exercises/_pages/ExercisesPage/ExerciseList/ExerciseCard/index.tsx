@@ -21,7 +21,7 @@ export function ExerciseCard({ exercise, isDeleting, onDelete, ...rest }: Exerci
   return (
     <Card as="li" {...rest}>
       <Card.Header>
-        <Card.Title>{exercise.name}</Card.Title>
+        <Card.Title variant="h_3">{exercise.name}</Card.Title>
         <Flex columnGap={12}>
           <IconButton
             color="alert"

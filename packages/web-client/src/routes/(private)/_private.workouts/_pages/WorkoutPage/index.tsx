@@ -10,7 +10,8 @@ import {
 } from "~/features/fitness/queries";
 import { workoutsService } from "~/shared/api/fitnessService";
 import { queryClient } from "~/shared/config";
-import { Button, PageContent } from "~/shared/ui";
+import { Button, EmptyState, Flex, PageContent } from "~/shared/ui";
+import { VersionIcon } from "~/shared/ui/icons";
 import { toast } from "~/shared/ui/Toast";
 
 import { WorkoutExerciseList } from "./WorkoutExerciseList";
@@ -28,7 +29,12 @@ function hasUnfilledSets(exercises: WorkoutExercise[]) {
 }
 
 export function WorkoutPage({ workoutId }: WorkoutPageProps) {
-  const { data: workout } = useQuery(workoutDetailsQueryOptions(workoutId));
+  const {
+    data: workout,
+    isPending: isWorkoutPending,
+    refetch,
+  } = useQuery(workoutDetailsQueryOptions(workoutId));
+
   const [showIncompleteErrors, setShowIncompleteErrors] = useState(false);
 
   const { mutate: finishWorkout, isPending } = useMutation({
@@ -64,9 +70,32 @@ export function WorkoutPage({ workoutId }: WorkoutPageProps) {
     },
   });
 
-  if (!workout) {
-    // TODO: Добавить заглушку, что не смогли получить данные тренировки
+  if (isWorkoutPending) {
     return null;
+  }
+
+  if (!workout) {
+    return (
+      <PageContent>
+        <PageContent.Header>Тренировка</PageContent.Header>
+        <PageContent.Body>
+          <EmptyState.Root>
+            <EmptyState.Content>
+              <EmptyState.Indicator>
+                <VersionIcon size={48} />
+              </EmptyState.Indicator>
+              <Flex direction="column" align="center" rowGap={6}>
+                <EmptyState.Title>Ошибка отображения</EmptyState.Title>
+                <EmptyState.Description>Не удалось получить данные тренировки</EmptyState.Description>
+              </Flex>
+              <EmptyState.Actions>
+                <Button onClick={() => refetch()}>Попробовать снова</Button>
+              </EmptyState.Actions>
+            </EmptyState.Content>
+          </EmptyState.Root>
+        </PageContent.Body>
+      </PageContent>
+    );
   }
 
   const isFinished = Boolean(workout.finishedAt);

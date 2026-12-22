@@ -21,10 +21,6 @@
   min-width: 0;
 }
 
-.controls {
-  min-width: 0;
-}
-
 .stepButton {
   touch-action: manipulation;
   flex-shrink: 0;
