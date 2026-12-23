@@ -1,8 +1,8 @@
 import type { ParameterField, ParameterValues } from "~/shared/api/fitnessTypes";
 
 const labels: Record<string, string> = {
-  weight_kg: "Вес, кг",
-  reps: "Повторения",
+  weight_kg: "вес",
+  reps: "колич. повторений",
 };
 
 export function parameterLabel(field: ParameterField) {
